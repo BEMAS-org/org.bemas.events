@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+* After "Change fee" (Change selections) on a registration, the contribution total now always follows its line items. CiviCRM core (6.16.10) leaves the old total when the new fee equals the amount already paid, e.g. a fee changed and then changed back: lines and accounting showed the new amount, the contribution the old one. Done with a `postProcess` hook (`CRM_Events_BemasFeeChange`), not a core patch; it only acts in that exact case and logs each correction
+
 ## 1.2.0
 
 * Added automated catering/event-fee price-field derivation: when an event's "Catering rate" is set (not "Exception"), the CAT-* catering price field and the net Member/Non-member registration amounts are now created/kept in sync automatically from the all-in price staff already enter, instead of requiring manual calculation
