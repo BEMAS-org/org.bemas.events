@@ -44,6 +44,24 @@ function events_civicrm_post($op, $objectName, $objectId, $objectRef) {
   }
 }
 
+/**
+ * Implements hook_civicrm_postProcess().
+ *
+ * After "Change fee" on a registration, make sure the contribution total
+ * follows its line items (core leaves it stale in one case, see
+ * CRM_Events_BemasFeeChange). Never blocks the form: errors are only logged.
+ */
+function events_civicrm_postProcess($formName, $form) {
+  if ($formName == 'CRM_Event_Form_ParticipantFeeSelection') {
+    try {
+      CRM_Events_BemasFeeChange::onFeeSelectionPostProcess($form);
+    }
+    catch (\Throwable $e) {
+      Civi::log()->warning('BEMAS events: fee change total check failed: ' . $e->getMessage());
+    }
+  }
+}
+
 function events_civicrm_buildForm($formName, &$form) {
   global $language;
 
